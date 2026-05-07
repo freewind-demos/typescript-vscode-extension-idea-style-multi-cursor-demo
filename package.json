@@ -31,6 +31,18 @@
         "command": "ideaStyleMultiCursor.reset",
         "title": "IDEA Style Multi Cursor: Reset Base Cursor"
       }
+    ],
+    "keybindings": [
+      {
+        "command": "ideaStyleMultiCursor.addCursorBelow",
+        "key": "ctrl+shift+down",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ideaStyleMultiCursor.addCursorAbove",
+        "key": "ctrl+shift+up",
+        "when": "editorTextFocus"
+      }
     ]
   },
   "scripts": {

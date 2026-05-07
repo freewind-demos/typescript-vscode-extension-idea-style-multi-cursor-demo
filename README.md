@@ -50,9 +50,12 @@ pnpm run build
 
 ## 绑定成你习惯的快捷键
 
-这个 Demo 默认只提供命令，不强行抢系统快捷键。
+这个 Demo 现在已内置：
 
-如果你要直接覆盖 VS Code 默认多光标上下键，可在目标 VS Code 的 `keybindings.json` 里加：
+- `Ctrl+Shift+Down` -> `IDEA Style Multi Cursor: Add Cursor Below`
+- `Ctrl+Shift+Up` -> `IDEA Style Multi Cursor: Add Cursor Above`
+
+如果你本机还有别的规则抢这两个键，用户 `keybindings.json` 优先级更高，可再手动加：
 
 ```json
 [
