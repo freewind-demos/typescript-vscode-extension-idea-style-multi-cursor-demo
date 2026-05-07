@@ -40,6 +40,14 @@ pnpm run build
 
 ### 调试运行
 
+直接用该插件启动一个vscode
+
+```
+code --new-window $(pwd) --extensionDevelopmentPath=$(pwd)
+```
+
+或者
+
 1. 用 VS Code 打开这个 Demo 目录
 2. 按 `F5`
 3. 会弹出一个新的 `Extension Development Host`

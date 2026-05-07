@@ -49,6 +49,7 @@
   },
   "scripts": {
     "build": "tsc -p ./",
+    "startVsCode": "pnpm run build && node ./scripts/startVsCode.mjs",
     "test": "pnpm run build && node out/getBoundedOffset.test.js",
     "watch": "tsc -p ./ --watch --preserveWatchOutput"
   },
