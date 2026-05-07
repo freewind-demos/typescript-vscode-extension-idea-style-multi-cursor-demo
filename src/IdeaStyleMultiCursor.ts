@@ -1,4 +1,5 @@
 import * as vscode from 'vscode'
+import { getBoundedOffset } from './getBoundedOffset'
 
 // 记录当前 editor 对应的基准状态。
 type EditorState = {
@@ -45,8 +46,8 @@ function updateSelections(delta: number): void {
 
   // 若当前 selections 与缓存不一致，则从当前状态重新建 base。
   const state = getOrCreateState(editor)
-  // 新 offset 代表相对初始位置的累计位移。
-  const nextOffset = state.offset + delta
+  // 新 offset 要先按文档边界裁剪，避免到底/到顶后继续累计。
+  const nextOffset = getBoundedOffset(editor.document.lineCount, state.baseSelections, state.offset + delta)
   // 用新 offset 推导完整 selections。
   const nextSelections = buildSelections(editor.document, state.baseSelections, nextOffset)
 
