@@ -50,6 +50,10 @@ function updateSelections(delta: number): void {
   const nextOffset = getBoundedOffset(editor.document.lineCount, state.baseSelections, state.offset + delta)
   // 用新 offset 推导完整 selections。
   const nextSelections = buildSelections(editor.document, state.baseSelections, nextOffset)
+  // 若渲染结果没变，保留旧 offset，避免在边界偷偷累计一步。
+  const appliedOffset = areSelectionsEqual(nextSelections, state.renderedSelections)
+    ? state.offset
+    : nextOffset
 
   // 写回 editor selections。
   editor.selections = nextSelections
@@ -57,7 +61,7 @@ function updateSelections(delta: number): void {
   editorState = {
     uri: editor.document.uri.toString(),
     baseSelections: state.baseSelections,
-    offset: nextOffset,
+    offset: appliedOffset,
     renderedSelections: nextSelections
   }
 }
