@@ -1,0 +1,45 @@
+{
+  "name": "idea-style-multi-cursor-demo",
+  "displayName": "IDEA Style Multi Cursor Demo",
+  "description": "VS Code extension demo for IntelliJ IDEA style add-caret up/down behavior.",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "freewind-demo",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:ideaStyleMultiCursor.addCursorBelow",
+    "onCommand:ideaStyleMultiCursor.addCursorAbove",
+    "onCommand:ideaStyleMultiCursor.reset"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideaStyleMultiCursor.addCursorBelow",
+        "title": "IDEA Style Multi Cursor: Add Cursor Below"
+      },
+      {
+        "command": "ideaStyleMultiCursor.addCursorAbove",
+        "title": "IDEA Style Multi Cursor: Add Cursor Above"
+      },
+      {
+        "command": "ideaStyleMultiCursor.reset",
+        "title": "IDEA Style Multi Cursor: Reset Base Cursor"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -p ./ --watch --preserveWatchOutput"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.12",
+    "@types/vscode": "1.90.0",
+    "typescript": "5.4.5"
+  }
+}
