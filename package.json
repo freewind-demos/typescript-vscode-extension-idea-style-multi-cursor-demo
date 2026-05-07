@@ -35,12 +35,14 @@
     "keybindings": [
       {
         "command": "ideaStyleMultiCursor.addCursorBelow",
-        "key": "ctrl+shift+down",
+        "key": "ctrl+shift+alt+down",
+        "mac": "ctrl+shift+alt+down",
         "when": "editorTextFocus"
       },
       {
         "command": "ideaStyleMultiCursor.addCursorAbove",
-        "key": "ctrl+shift+up",
+        "key": "ctrl+shift+alt+up",
+        "mac": "ctrl+shift+alt+up",
         "when": "editorTextFocus"
       }
     ]

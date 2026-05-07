@@ -52,35 +52,35 @@ pnpm run build
 
 这个 Demo 现在已内置：
 
-- `Ctrl+Shift+Down` -> `IDEA Style Multi Cursor: Add Cursor Below`
-- `Ctrl+Shift+Up` -> `IDEA Style Multi Cursor: Add Cursor Above`
+- `Ctrl+Shift+Option+Down` -> `IDEA Style Multi Cursor: Add Cursor Below`
+- `Ctrl+Shift+Option+Up` -> `IDEA Style Multi Cursor: Add Cursor Above`
 
 如果你本机还有别的规则抢这两个键，用户 `keybindings.json` 优先级更高，可再手动加：
 
 ```json
 [
   {
-    "key": "ctrl+alt+down",
+    "key": "ctrl+shift+alt+down",
     "command": "-editor.action.insertCursorBelow"
   },
   {
-    "key": "ctrl+alt+up",
+    "key": "ctrl+shift+alt+up",
     "command": "-editor.action.insertCursorAbove"
   },
   {
-    "key": "ctrl+alt+down",
+    "key": "ctrl+shift+alt+down",
     "command": "ideaStyleMultiCursor.addCursorBelow",
     "when": "editorTextFocus"
   },
   {
-    "key": "ctrl+alt+up",
+    "key": "ctrl+shift+alt+up",
     "command": "ideaStyleMultiCursor.addCursorAbove",
     "when": "editorTextFocus"
   }
 ]
 ```
 
-macOS 自己改成习惯的组合即可，比如 `shift+alt+down` / `shift+alt+up`。
+macOS 下这里的 `Option` 就是 `Alt`。
 
 ## 原理
 
